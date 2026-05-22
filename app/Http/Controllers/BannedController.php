@@ -18,26 +18,28 @@ class BannedController extends Controller
     public function addBannedPokemon(addBannedPokemonRequest $request)
     {
         if ($request['name']) {
-            $response = Http::get('https://pokeapi.co/api/v2/pokemon/${name}');
+            $response = Http::get('https://pokeapi.co/api/v2/pokemon/'.$request['name']);
         } else {
-            $response = Http::get('https://pokeapi.co/api/v2/pokemon/$pokemon_id');
+            $response = Http::get('https://pokeapi.co/api/v2/pokemon/'.$request['pokemon_id']);
         }
 
         if ($response->ok()) {
-            Banned::create([
-                'name' => $request['body']['name'],
-                'pokemon_id' => $response['pokemon']['id'],
+            return Banned::firstOrCreate([
+                'name' => $response['name'],
+                'pokeapi_id' => $response['order'],
             ]);
         } else {
-            return response()->isNotFound();
+            return response('pokemon not found', 404);
         }
     }
 
-    public function removeBannedPokemon(addBannedPokemonRequest $request){
-        if ($request['name']) {
-            return Banned::where('name', $request['name'])->delete();
-        }else{
-            return Banned::where('pokeapi_id', $request['pokemon_id'])->delete();
-        }
+    public function removeBannedPokemon($pokemon_id){
+//        if ($request['name']) {
+//            return Banned::where('name', $request['name'])->delete();
+//        }else{
+//            return Banned::where('pokeapi_id', $request['pokemon_id'])->delete();
+//        }
+        return Banned::where('pokeapi_id', $pokemon_id)->delete();
+
 }
 }
