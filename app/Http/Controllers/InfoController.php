@@ -23,7 +23,7 @@ class InfoController extends Controller
             $bannedPokemons = Banned::pluck('pokeapi_id');
 
         }else {
-            return response('not found', 404);
+            return response('Invalid request',400 );
         }
 
         $allowedPokemons = $requestedPokemon->reject(fn ($pokemon) => $bannedPokemons->contains($pokemon));
