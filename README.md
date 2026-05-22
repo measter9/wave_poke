@@ -13,10 +13,17 @@ Aplikacja pozwala na:
 1. Instalacja zależności 
 
     `composer install`
-2. Przeprowadzenie migracji 
+2. Konfiguracja środowiska
+
+    ```
+    cp .env.example .env
+    php artisan key:generate 
+    ```
+
+3. Przeprowadzenie migracji 
 
     `php artisan migrate`
-3. Uruchomienie serwera
+4. Uruchomienie serwera
 
     `php artisana serve`
 
